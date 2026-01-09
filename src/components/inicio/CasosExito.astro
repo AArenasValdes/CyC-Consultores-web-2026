@@ -1,0 +1,78 @@
+---
+// Import del tipo que usa astro:assets
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+import imgCasoMinera from "@/assets/casosExito/casoExitoMinera.jpg";
+import imgCasoEducacion from "@/assets/casosExito/2148985519.jpg";
+import imgCasoEnergia from "@/assets/casosExito/2149012194.jpg";
+
+type CasoExito = {
+  image: ImageMetadata;
+  empresa: string;
+  resumen: string;
+  href: string;
+};
+
+const defaultCasos: CasoExito[] = [
+  {
+    image: imgCasoMinera,
+    empresa: "Compañía Minera del Norte",
+    resumen:
+      "Diseñamos e implementamos un programa integral de capacitación en seguridad industrial, reduciendo incidentes laborales en un 35 % durante el primer año.",
+    href: "/casos/mineria",
+  },
+  {
+    image: imgCasoEducacion,
+    empresa: "Institución Educacional Los Pinos",
+    resumen:
+      "Acompañamos la digitalización de procesos académicos, mejorando la gestión docente y reduciendo el tiempo administrativo en un 40 %.",
+    href: "/casos/educacion",
+  },
+  {
+    image: imgCasoEnergia,
+    empresa: "Energía y Servicios Andinos",
+    resumen:
+      "Capacitación técnica avanzada en mantenimiento eléctrico, elevando la eficiencia operativa y la retención de personal especializado.",
+    href: "/casos/energia",
+  },
+];
+
+const {
+  title = "Casos de éxito",
+  subtitle = "Conoce algunas de las implementaciones y resultados alcanzados junto a nuestros clientes.",
+  casos = defaultCasos,
+} = Astro.props as {
+  title?: string;
+  subtitle?: string;
+  casos?: CasoExito[];
+};
+---
+<section id ="casosexito"class="py-24 mt-12 bg-[#f9fafb] font-[Verdana,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif]">
+  <div class="max-w-6xl mx-auto px-6 md:px-12 text-center">
+    <header class="mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-[#0b1a33]">{title}</h2>
+      <p class="text-slate-600 mt-3">{subtitle}</p>
+      <div class="mt-4 h-[2px] w-16 mx-auto bg-[#0b1a33]"></div>
+    </header>
+
+     <div class="grid gap-8 md:grid-cols-3">
+      {casos.map((c) => (
+        <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+          <div class="h-52 w-full overflow-hidden">
+            <Image
+              src={c.image}
+              alt={c.empresa}
+              class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+              loading="lazy"
+            />
+          </div>
+          <div class="p-6 text-left">
+            <h3 class="text-xl font-bold text-[#0b1a33] mb-2">{c.empresa}</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">{c.resumen}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,126 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Areas from "@/components/inicio/Areas.astro";
+import HeroCursos from "@/components/cursos/HeroCursos.astro";
+import Beneficios from "@/components/cursos/Beneficios.astro";
+import ContactoCurso from "@/components/cursos/ContactoCurso.astro";
+import TestimonioCursos from "@/components/cursos/TestimonioCursos.astro";
+
+// Obtener query de búsqueda desde URL
+const url = new URL(Astro.request.url);
+const searchQuery = url.searchParams.get('q') || '';
+---
+
+<Layout title="Cursos">
+  <HeroCursos
+    title="Cursos para desarrollar el potencial de tu equipo"
+    subtitle="Contamos con los estándares más altos del mercado, siendo una empresa certificada bajo la norma chilena de calidad NSH 22708-2015, lo que nos rige y obliga a buscar la excelencia tanto en el personal de planta como en nuestro cuerpo docente. Modalidades presencial, remoto y mixto."
+    breadcrumbHereLabel="Cursos"
+    searchAction="/cursos"
+    currentQuery={searchQuery}
+  />
+
+  <!-- Bloque de beneficios arriba de las áreas -->
+  <Beneficios />
+
+  <main class="bg-white">
+    <!-- 🔹 Sección de áreas (solo UNA vez) -->
+    <section class="pt-8 pb-16">
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <Areas variant="cursos" searchQuery={searchQuery} />
+      </div>
+    </section>
+
+    <!---- testimonios Cursos-->
+    <TestimonioCursos />
+
+    <!-- CTA antes del footer -->
+    <ContactoCurso />
+  </main>
+</Layout>
+
+<!-- 🔥 Script de búsqueda  -->
+<script>
+  // Normalizar texto: minusculas, sin tildes, sin espacios sobrantes
+  function normalize(value: string): string {
+    return (value || '')
+      .toString()
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu, '') // minería -> mineria, ofimática -> ofimatica
+      .trim();
+  }
+
+  function initCourseSearch(): void {
+    const input = document.querySelector('#course-search') as HTMLInputElement | null;
+    const form = document.querySelector('form[action="/cursos"]') as HTMLFormElement | null;
+    const cards = Array.from(document.querySelectorAll('[data-area-card]')) as HTMLElement[];
+    const emptyMsg = document.querySelector('#areas-empty') as HTMLElement | null;
+
+    if (!input || cards.length === 0) {
+      console.log('❌ No se encontró el input o las tarjetas');
+      return;
+    }
+
+    console.log(`✅ Búsqueda inicializada: ${cards.length} tarjetas encontradas`);
+
+    function aplicarFiltro(): void {
+      const query = normalize(input?.value || '');
+      let visibles = 0;
+
+      cards.forEach((card) => {
+        const title = card.dataset.title || '';
+        const highlights = card.dataset.highlights || '';
+        const courses = card.dataset.searchCourses || ''; // 👈 leemos los cursos
+        const searchable = normalize(`${title} ${highlights} ${courses}`);
+
+        if (!query || searchable.includes(query)) {
+          card.classList.remove('hidden');
+          visibles++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      // Mostrar/ocultar mensaje de "sin resultados"
+      if (emptyMsg) {
+        if (visibles === 0 && query) {
+          emptyMsg.classList.remove('hidden');
+        } else {
+          emptyMsg.classList.add('hidden');
+        }
+      }
+
+      console.log(`🔍 Búsqueda: "${query}" - ${visibles} resultados`);
+    }
+
+    // EVITAR que el form recargue la página
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        aplicarFiltro();
+        
+        // Hacer scroll suave a las áreas
+        const areasSection = document.querySelector('#areas');
+        if (areasSection) {
+          areasSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    // Filtro en tiempo real mientras escribes
+    input.addEventListener('input', aplicarFiltro);
+
+    // Aplicar filtro inicial si hay query en la URL
+    if (input.value) {
+      aplicarFiltro();
+    }
+  }
+
+  // Esperamos al DOM listo
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCourseSearch);
+  } else {
+    initCourseSearch();
+  }
+</script>

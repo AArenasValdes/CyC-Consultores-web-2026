@@ -1,0 +1,118 @@
+---
+import { Image } from "astro:assets";
+
+import iconPuño from "@/assets/icon/Primer-iconoPuño.png";
+import iconTendencia from "@/assets/icon/Segundo-Icono-tendencia.png";
+import iconMano from "@/assets/icon/terce-icon-mano.png";
+import iconGente from "@/assets/icon/cuarto-icon-gente.png";
+
+interface Reason {
+  title: string;
+  desc: string;
+}
+
+const reasons: Reason[] = [
+  {
+    title: "Experiencia Comprobada",
+    desc: "Años de experiencia en el sector nos avalan.",
+  },
+  {
+    title: "Soluciones Reales",
+    desc: "Adaptamos nuestras estrategias a tus necesidades específicas.",
+  },
+  {
+    title: "Ejecución senior",
+    desc: "Equipo con experiencia en SEO, Ads, CRO y contenido.",
+  },
+  {
+    title: "Resultados Medibles",
+    desc: "Nos enfocamos en entregar resultados tangibles y medibles.",
+  },
+];
+
+const icons = [
+  { src: iconPuño, alt: "Experiencia comprobada" },
+  { src: iconTendencia, alt: "Soluciones reales" },
+  { src: iconMano, alt: "Ejecución senior" },
+  { src: iconGente, alt: "Resultados medibles" },
+];
+
+const {
+  title = "¿Por qué elegirnos?",
+  subtitle = "Menos palabras, más resultados.",
+} = Astro.props;
+---
+
+<section
+  id="por-que"
+  class="mx-auto max-w-7xl px-6 md:px-12 py-16 md:py-24 bg-gradient-to-b from-slate-50 to-white"
+>
+  <div class="max-w-3xl mb-12 md:mb-16">
+    <h2 class="font-[Verdana] font-bold text-3xl md:text-4xl lg:text-5xl tracking-tight text-slate-900 leading-tight">
+      {title}
+    </h2>
+    <div class="mt-1 h-1 w-20 bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] rounded-full"></div>
+    <p class="text-slate-600 mt-6 text-base md:text-lg lg:text-xl leading-relaxed font-light">
+      {subtitle}
+    </p>
+  </div>
+
+  <div class="space-y-6 md:space-y-8">
+    {reasons.map((r, idx) => (
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-6 items-center">
+        <article
+          class="group relative overflow-hidden rounded-xl border border-slate-200 bg-white hover:border-[#2563eb]/30 hover:shadow-lg hover:shadow-slate-200/50 transition-all duration-300"
+        >
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#2563eb] to-[#1d4ed8] transform scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-top"></div>
+
+          <div class="flex items-start gap-4 p-6 md:p-8">
+            <div class="flex-shrink-0 mt-1">
+              <div class="relative">
+                <div class="absolute inset-0 bg-[#2563eb]/10 rounded-full blur-md group-hover:bg-[#2563eb]/20 transition-colors"></div>
+                <div class="relative flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#2563eb] to-[#1d4ed8] group-hover:scale-110 transition-transform duration-300 shadow-md shadow-[#2563eb]/20">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    class="h-5 w-5 md:h-6 md:w-6 text-white"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M19.916 4.626a.75.75 0 01.208 1.04l-9 13.5a.75.75 0 01-1.154.114l-6-6a.75.75 0 011.06-1.06l5.353 5.353 8.493-12.739a.75.75 0 011.04-.208z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <h3 class="font-bold text-xl md:text-2xl text-slate-900 mb-2 group-hover:text-[#2563eb] transition-colors duration-200">
+                {r.title}
+              </h3>
+              <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+                {r.desc}
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <div class="flex justify-center lg:justify-end">
+          <div class="relative">
+            <div class="relative flex h-28 w-28 md:h-32 md:w-32 items-center justify-center rounded-2xl bg-white border-2 border-slate-200 shadow-lg shadow-slate-200/60">
+              <Image
+                src={icons[idx]?.src ?? iconPuño}
+                alt={icons[idx]?.alt ?? "Icono"}
+                loading="lazy"
+                class="w-14 h-14 md:w-16 md:h-16 object-contain"
+              />
+              <div class="absolute -top-2 -right-2 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#2563eb] to-[#1d4ed8] text-xs font-bold text-white shadow-lg shadow-[#2563eb]/30 border-2 border-white">
+                {idx + 1}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

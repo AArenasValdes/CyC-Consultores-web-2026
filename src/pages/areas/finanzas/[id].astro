@@ -1,0 +1,386 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { FINANZAS_ESPECIALIDADES } from "@/data/areas/finanzas.ts";
+import { Image } from "astro:assets";
+const RECAPTCHA_SITE_KEY = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY;
+
+export function getStaticPaths() {
+  return FINANZAS_ESPECIALIDADES.map((curso) => ({
+    params: { id: curso.id },
+  }));
+}
+
+const { id } = Astro.params;
+const curso = FINANZAS_ESPECIALIDADES.find((c) => c.id === id);
+
+if (!curso) {
+  throw new Error(`Curso de Finanzas no encontrado para id: ${id}`);
+}
+---
+
+<Layout title={curso.title}>
+  <!-- HERO -->
+  <section class="relative w-full bg-[#0b1a33] text-white font-[Verdana,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif] overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.06)_0%,transparent_40%)]"></div>
+      <div class="absolute -top-16 -right-10 w-[520px] h-[520px] rounded-full bg-white/5 blur-3xl"></div>
+      <div class="absolute -bottom-24 -left-14 w-[420px] h-[420px] rounded-full bg-white/5 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16">
+      <nav aria-label="breadcrumb" class="text-sm text-white/70">
+        <a href="/" class="hover:text-[#facc15] transition-colors">Inicio</a>
+        <span class="px-2">/</span>
+        <a href="/cursos" class="hover:text-[#facc15] transition-colors">Cursos</a>
+        <span class="px-2">/</span>
+        <a href="/areas/finanzas" class="hover:text-[#facc15] transition-colors">Finanzas</a>
+        <span class="px-2">/</span>
+        <span class="text-white">Curso</span>
+      </nav>
+
+      <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] items-center">
+        <!-- Columna izquierda: Info -->
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#facc15] text-[#0b1a33] text-xs font-bold mb-4">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/>
+            </svg>
+            Área Finanzas
+          </span>
+          
+          <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
+            {curso.title}
+          </h1>
+          <p class="mt-4 text-base md:text-lg text-white/90 leading-relaxed">
+            {curso.shortDesc}
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              href="#formulario"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-[#0b1a33] bg-[#facc15] hover:brightness-110 transition-all shadow-[0_10px_24px_rgba(250,204,21,.35)]"
+            >
+              Solicitar cotización
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a
+              href="/contacto"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white border-2 border-white/30 hover:bg-white/10 transition-all"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+              Hablar con asesor
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Imagen del curso -->
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/20">
+          <Image
+            src={curso.image}
+            alt={curso.title}
+            class="w-full h-auto aspect-4/3 object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="bg-slate-50 py-12">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      
+      <!-- Información del curso (ancho completo) -->
+      <div class="max-w-4xl mx-auto space-y-8">
+          
+          <!-- ¿En qué consiste? -->
+          <section class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+            <div class="flex items-start gap-3 mb-4">
+              <div class="p-2 rounded-lg bg-[#0b1a33]/5">
+                <svg class="w-6 h-6 text-[#0b1a33]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-2xl font-bold text-slate-900">¿En qué consiste este curso?</h2>
+                <p class="text-sm text-slate-600 mt-1">Descripción general del programa</p>
+              </div>
+            </div>
+            <p class="text-base text-slate-700 leading-relaxed">
+              {curso.shortDesc}
+            </p>
+          </section>
+
+          {/* Dirigido a */}
+          {curso.target && (
+            <section class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+              <div class="flex items-start gap-3 mb-4">
+                <div class="p-2 rounded-lg bg-[#0b1a33]/5">
+                  <svg class="w-6 h-6 text-[#0b1a33]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-slate-900">Dirigido a</h3>
+                  <p class="text-sm text-slate-600 mt-1">Perfil de participantes</p>
+                </div>
+              </div>
+              <p class="text-base text-slate-700 leading-relaxed">{curso.target}</p>
+            </section>
+          )}
+
+          {/* Ventajas */}
+          <section class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+            <div class="flex items-start gap-3 mb-4">
+              <div class="p-2 rounded-lg bg-[#0b1a33]/5">
+                <svg class="w-6 h-6 text-[#0b1a33]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-slate-900">Beneficios clave</h3>
+                <p class="text-sm text-slate-600 mt-1">Ventajas de tomar este curso</p>
+              </div>
+            </div>
+            <ul class="space-y-3">
+              {curso.benefits.map((benefit) => (
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-[#facc15] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                  </svg>
+                  <span class="text-base text-slate-700 leading-relaxed">{benefit}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <!-- FORMULARIO DE COTIZACIÓN (ancho completo, abajo) -->
+<section class="mt-16 bg-white rounded-2xl border-2 border-[#0b1a33]/10 shadow-xl overflow-hidden">
+  <div class="bg-gradient-to-r from-[#0b1a33] to-[#0b1a33]/90 text-white px-6 md:px-8 py-8 text-center">
+    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#facc15] mb-4">
+      <svg class="w-8 h-8 text-[#0b1a33]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+      </svg>
+    </div>
+    <h3 class="text-2xl md:text-3xl font-bold mb-2">Solicitar Cotización</h3>
+    <p class="text-white/90 text-sm md:text-base">
+      Curso: <span class="font-semibold">{curso.title}</span>
+    </p>
+  </div>
+
+  <div id="formulario" class="px-6 md:px-8 py-8">
+    <form id="cotizacion-form" class="grid gap-6 md:grid-cols-2">
+      <!-- Nombre Solicitante -->
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+          Nombre Solicitante <span class="text-red-500">*</span>
+        </label>
+        <input
+          type="text"
+          name="nombre"
+          required
+          placeholder="Juan Pérez"
+          class="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0b1a33] focus:border-transparent"
+        />
+      </div>
+
+      <!-- Correo Electrónico -->
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+          Correo Electrónico <span class="text-red-500">*</span>
+        </label>
+        <input
+          type="email"
+          name="email"
+          required
+          placeholder="juan.perez@empresa.cl"
+          class="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0b1a33] focus:border-transparent"
+        />
+      </div>
+
+      <!-- Nombre Empresa -->
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+          Nombre Empresa 
+        </label>
+        <input
+          type="text"
+          name="empresa"
+          placeholder="Empresa Ejemplo S.A."
+          class="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0b1a33] focus:border-transparent"
+        />
+      </div>
+
+      <!-- Teléfono Contacto -->
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+          Teléfono Contacto 
+        </label>
+        <div class="flex gap-2">
+          <input
+            type="text"
+            value="+56"
+            disabled
+            class="w-16 rounded-lg border border-slate-300 px-3 py-2.5 text-sm bg-slate-50 text-slate-600"
+          />
+          <input
+            type="tel"
+            name="telefono"
+            placeholder="912345678"
+            pattern="[0-9]{9}"
+            class="flex-1 rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0b1a33] focus:border-transparent"
+          />
+        </div>
+      </div>
+
+      
+
+
+      <!-- Comentarios -->
+      <div class="md:col-span-2">
+        <label class="block text-sm font-semibold text-slate-700 mb-1.5">
+          ¿Desea incluir algún comentario o requerimiento?
+        </label>
+        <textarea
+          name="comentarios"
+          rows={4}
+          placeholder="Escriba aquí cualquier comentario adicional..."
+          class="w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0b1a33] focus:border-transparent resize-none"
+        ></textarea>
+      </div>
+
+      <!-- Campo oculto para el curso -->
+      <input type="hidden" name="curso" value={curso.title} />
+
+      <!-- reCAPTCHA -->
+      <div class="md:col-span-2">
+        <div class="flex justify-center">
+          <div class="g-recaptcha" data-sitekey={RECAPTCHA_SITE_KEY}></div>
+        </div>
+        <p id="recaptcha-error" class="hidden text-red-500 text-sm text-center mt-2">
+          Por favor, completa el reCAPTCHA
+        </p>
+      </div>
+
+      <!-- Mensaje de éxito/error -->
+      <div class="md:col-span-2">
+        <div id="form-message" class="hidden rounded-lg p-4 text-sm"></div>
+      </div>
+
+      <!-- Botón de envío -->
+      <div class="md:col-span-2">
+        <button
+          type="submit"
+          id="submit-btn"
+          class="w-full inline-flex justify-center items-center gap-2 px-6 py-4 rounded-xl font-bold text-white bg-[#0b1a33] hover:bg-[#0b1a33]/90 transition-all shadow-lg hover:shadow-xl text-lg disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+          </svg>
+          <span id="submit-text">Enviar Solicitud</span>
+        </button>
+        <p class="text-xs text-center text-slate-500 leading-relaxed mt-3">
+          Al enviar este formulario aceptas que CyC Consultores se ponga en contacto contigo para coordinar la cotización.
+        </p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Script de validación y envío -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('cotizacion-form') as HTMLFormElement;
+    const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+    const submitText = document.getElementById('submit-text') as HTMLSpanElement;
+    const formMessage = document.getElementById('form-message') as HTMLDivElement;
+    const recaptchaError = document.getElementById('recaptcha-error') as HTMLParagraphElement;
+
+    if (!form) {
+      console.error('❌ Formulario no encontrado');
+      return;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Validar reCAPTCHA
+      const recaptchaResponse = (window as any).grecaptcha?.getResponse();
+      if (!recaptchaResponse) {
+        recaptchaError.classList.remove('hidden');
+        return;
+      }
+      recaptchaError.classList.add('hidden');
+
+      // Validación mínima (nombre + email)
+      const nombreInput = form.querySelector('input[name="nombre"]') as HTMLInputElement | null;
+      const emailInput = form.querySelector('input[name="email"]') as HTMLInputElement | null;
+      const nombre = nombreInput?.value?.trim() || '';
+      const email = emailInput?.value?.trim() || '';
+      if (!nombre || !email) {
+        showMessage('Por favor completa Nombre y Correo (obligatorios).', 'error');
+        return;
+      }
+
+      // Loading
+      submitBtn.disabled = true;
+      submitText.textContent = 'Enviando...';
+
+      try {
+        const formData = new FormData(form);
+
+        // Agregar token reCAPTCHA (para el backend)
+        formData.set('g-recaptcha-response', recaptchaResponse);
+
+        // FormData -> JSON plano
+        const dataObj: Record<string, string | File> = {};
+        formData.forEach((value, key) => {
+          dataObj[key] = typeof value === 'string' ? value.trim() : value;
+        });
+
+        console.log('📤 Enviando datos:', dataObj);
+
+        const response = await fetch('/api/cotizacion.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(dataObj),
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          showMessage('¡Solicitud enviada con éxito! Nos pondremos en contacto contigo pronto.', 'success');
+          form.reset();
+          (window as any).grecaptcha?.reset();
+        } else {
+          showMessage(result.message || 'Error al enviar la solicitud. Intenta nuevamente.', 'error');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        showMessage('Error de conexión. Por favor, intenta más tarde.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitText.textContent = 'Enviar Solicitud';
+      }
+    });
+
+    function showMessage(message: string, type: 'success' | 'error') {
+      formMessage.textContent = message;
+      formMessage.className = `rounded-lg p-4 text-sm ${
+        type === 'success'
+          ? 'bg-green-50 text-green-800 border border-green-200'
+          : 'bg-red-50 text-red-800 border border-red-200'
+      }`;
+      formMessage.classList.remove('hidden');
+
+      setTimeout(() => {
+        formMessage.classList.add('hidden');
+      }, 5000);
+    }
+  });
+</script>

@@ -1,0 +1,936 @@
+---
+// Obtener la ruta actual
+const currentPath = Astro.url.pathname;
+
+// Función para verificar si un link está activo
+const isActive = (path: string) => {
+  if (path === '/') {
+    return currentPath === '/';
+  }
+  return currentPath.startsWith(path);
+};
+
+// Clases para links activos e inactivos (colores fijos - navbar oscuro)
+const getLinkClass = (path: string, hasDropdown = false) => {
+  const baseClass = "px-3 lg:px-5 py-4 text-sm lg:text-base font-medium transition-colors rounded-md";
+  const activeClass = "text-blue-400 bg-gray-800";
+  const inactiveClass = "text-gray-300 hover:text-blue-400 hover:bg-gray-800";
+  
+  const isCurrentActive = isActive(path);
+  const dropdownClass = hasDropdown ? "flex items-center" : "";
+  
+  return `${baseClass} ${isCurrentActive ? activeClass : inactiveClass} ${dropdownClass}`;
+};
+---
+
+<!-- HEADER CON COLORES OSCUROS FIJOS (sin modo oscuro automático) -->
+<header class="fixed top-0 left-0 right-0 w-full bg-gray-900 shadow-md z-50" id="navbar">
+   <div class="w-full px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20 lg:h-24 xl:h-24">
+       <!-- Logo a la izquierda - SVG SIEMPRE NÍTIDO -->
+            <div class="flex-shrink-0">
+                <a href="/" class="block" aria-label="Ir a página de inicio">
+                    <img
+                        src="/logoEmpresa/logo-cyc.svg"
+                        alt="CyC Consultores - Formación y Asesoría Empresarial" 
+                        class="h-14 sm:h-16 md:h-18 lg:h-20 xl:h-24 w-auto"
+                        loading="eager"
+                        width={200}
+                        height={70}
+                    />
+                </a>
+            </div>
+            
+            <!-- Barra de navegación a la derecha-->
+            <nav class="hidden xl:flex items-center space-x-4 lg:space-x-6">
+
+                <!-- Inicio -->
+                <div class="relative group">
+                    <a href="/" class={getLinkClass('/')}>
+                        Inicio
+                    </a>
+                </div>
+
+<!-- Cursos - con dropdown -->
+<div class="relative group" data-dropdown>
+  <a href="/cursos" class={getLinkClass('/cursos', true)} aria-haspopup="true" aria-expanded="false">
+    Cursos
+    <svg class="ml-1.5 h-5 w-5 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+    </svg>
+  </a>
+
+    
+    <div class="absolute left-0 mt-2 w-80 bg-white dark:bg-gray-800 rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 border border-gray-200 dark:border-gray-700 flex flex-col">
+        
+        <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 flex-shrink-0">
+            <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Áreas</h3>
+        </div>
+        
+        <div class="py-1">
+            <!-- MINERÍA - con submenu -->
+            <div class="group/mineria">
+                <a href="/areas/mineria" class="flex items-center justify-between px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                    <span class="flex-1">MINERÍA, MAQUINARIA PESADA Y CONSTRUCCIÓN</span>
+                    <svg class="ml-2 h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+                <div class="absolute top-0 left-full w-6 h-[500px]" aria-hidden="true"></div>
+                
+                <!-- Especialidades -->
+                <div class="uppercase absolute left-[calc(100%+2px)] top-0 w-96 bg-white dark:bg-gray-800 rounded-md shadow-lg opacity-0 invisible group-hover/mineria:opacity-100 group-hover/mineria:visible transition-all duration-200 border border-gray-200 dark:border-gray-700 flex flex-col">
+                    <!-- Título del submenu -->
+                    <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 flex-shrink-0">
+                        <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Especialidades</h3>
+                    </div>
+                    
+                    <div class="uppercase py-1 max-h-[500px] overflow-y-auto" style="max-height: 500px;">
+                        <a href="/areas/mineria/hipobaria-intermitente-cronica" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            Hipobaria Intermitente Crónica a Gran Altitud
+                        </a>
+                        <a href="/areas/mineria/sistemas-gestion-mineria" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            Manipulación, Transporte y Manejo de Sustancias Peligrosas
+                        </a>
+                        <a href="/areas/mineria/trabajo-en-altura-y-rescate-ecf2" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            Trabajo en Altura y Rescate (Estándar Norma ECF2)
+                        </a>
+                        <a href="/areas/mineria/manejo-defensivo-y-prevencion-de-accidentes" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            Manejo Defensivo y Prevención de Accidentes
+                        </a>
+                        <a href="/areas/mineria/responsabilidad-civil-penal" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            RESPONSABILIDAD CIVIL Y PENAL EN LAS MINERIAS
+                        </a>
+                        <a href="/areas/mineria/manejo-defensivo-vehiculos" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            Manejo a la Defensiva de Vehículos Livianos y Pesados
+                        </a>
+                        <a href="/areas/mineria/formacion-operadores-puente-grua" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            Formación de Operadores de Puente Grúa
+                        </a>
+                        <a href="/areas/mineria/planificacion-control-obras" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            Planificación, Control y Ejecución de Obras
+                        </a>
+                        <a href="/areas/mineria/montaje-seguridad-andamios" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            Montaje y Seguridad de Andamios
+                        </a>
+                        <a href="/areas/mineria/manejo-mantencion-puente-grua" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            Manejo y Mantención Puente Grúa
+                        </a>
+                        <a href="/areas/mineria/manejo-mantencion-grua-horquilla" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            Manejo y Mantención Grúa Horquilla
+                        </a>
+                        <a href="/areas/mineria/operacion-grua-alza-hombre" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            Operación de Grúa Alza Hombre
+                        </a>
+                        <a href="/areas/mineria/manejo-4x4-alta-montana" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            Manejo 4x4 Alta Montaña
+                        </a>
+                        <a href="/areas/mineria/rigger" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            Rigger
+                        </a>
+                        <a href="/areas/mineria/basedet" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            BaseDet
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+<!-- NEGOCIOS - con submenu -->
+<div class="group/negocios">
+    <a href="/areas/negocios" class="flex items-center justify-between px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+        <span class="flex-1">NEGOCIOS</span>
+        <svg class="ml-2 h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+    </a>
+        <!-- Submenu de Negocios -->
+    <div class="absolute left-full top-0 ml-1 w-96 bg-white dark:bg-gray-800 rounded-md shadow-lg opacity-0 invisible group-hover/negocios:opacity-100 group-hover/negocios:visible transition-all duration-200 border border-gray-200 dark:border-gray-700 flex flex-col">
+        <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 sticky top-0 z-10">
+            <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Especialidades</h3>
+        </div>
+        <div class="py-1 max-h-[500px] overflow-y-auto">
+            <a href="/areas/negocios/administracion-control-inventario-basico" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                ADMINISTRACIÓN Y CONTROL DE INVENTARIO BÁSICO
+            </a>
+            <a href="/areas/negocios/administracion-tiempo-metodologia-gtd" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                ADMINISTRACIÓN DEL TIEMPO (METODOLOGÍA GTD)
+            </a>
+            <a href="/areas/negocios/comunicacion-efectiva-manejo-conflictos" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                COMUNICACIÓN EFECTIVA Y MANEJO DE CONFLICTOS PARA EMPRESAS
+            </a>
+            <a href="/areas/negocios/gestion-direccion-proyectos" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                GESTIÓN Y DIRECCIÓN DE PROYECTOS
+            </a>
+            <a href="/areas/negocios/ventas-consultivas-modelo-harvard" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                VENTAS CONSULTIVAS (MODELO HARVARD)
+            </a>
+            <a href="/areas/negocios/comercio-exterior-transporte-internacional" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                COMERCIO EXTERIOR Y TRANSPORTE INTERNACIONAL
+            </a>
+            <a href="/areas/negocios/trabajo-equipo-comunicacion-efectiva" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                TRABAJO EN EQUIPO Y COMUNICACIÓN EFECTIVA
+            </a>
+            <a href="/areas/negocios/tecnica-venta-consultiva" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                TÉCNICA DE VENTA CONSULTIVA
+            </a>
+            <a href="/areas/negocios/neuroventas" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                NEUROVENTAS
+            </a>
+            <a href="/areas/negocios/marketing" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                MARKETING
+            </a>
+            <a href="/areas/negocios/oratoria-manejo-voz" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                ORATORIA Y MANEJO DE LA VOZ PARA UNA COMUNICACIÓN EFECTIVA
+            </a>
+            <a href="/areas/negocios/indicador-gestion-kpi" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                INDICADOR DE GESTIÓN KPI
+            </a>
+            <a href="/areas/negocios/servicio-cliente-atencion-call-center" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                SERVICIO AL CLIENTE Y ATENCIÓN CALL CENTER
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Finanzas - con submenu -->
+<div class="group/finanzas">
+    <a href="/areas/finanzas" class="flex items-center justify-between px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+        <span class="flex-1">FINANZAS</span>
+        <svg class="ml-2 h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+    </a>
+                  <!-- Submenu de Finanzas -->
+                <div class="uppercase absolute left-full top-0 ml-1 w-96 bg-white dark:bg-gray-800 rounded-md shadow-lg border border-gray-200 dark:border-gray-700 opacity-0 invisible transition-all duration-200 z-50
+                            group-hover/finanzas:opacity-100 group-hover/finanzas:visible">
+                         <!-- Título del submenu -->
+                    <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 sticky top-0 z-10">
+                        <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Especialidades</h3>
+                    </div>
+                    <div class="py-1 max-h-[500px] overflow-y-auto">
+                        <a href="/areas/finanzas/norma-iso-45000-2018" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            NORMA ISO 45.000 – 2018
+                        </a>
+                        <a href="/areas/finanzas/contabilidad-basica" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            CONTABILIDAD BÁSICA
+                        </a>
+                        <a href="/areas/finanzas/cobranza-efectiva" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            COBRANZA EFECTIVA
+                        </a>
+                        <a href="/areas/finanzas/administracion-edificios-condominios" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            ADMINISTRACIÓN DE EDIFICIOS Y CONDOMINIOS
+                        </a>
+                        <a href="/areas/finanzas/nch-2728-2015" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            NCH 2728 – 2015
+                        </a>
+                        <a href="/areas/finanzas/evaluacion-de-proyectos" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            EVALUACIÓN DE PROYECTOS
+                        </a>
+                        <a href="/areas/finanzas/legislacion-laboral-tributaria" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            LEGISLACIÓN LABORAL Y TRIBUTARIA
+                        </a>
+                        <a href="/areas/finanzas/gestion-de-talentos" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            GESTIÓN DE TALENTOS
+                        </a>
+                        <a href="/areas/finanzas/operacion-renta" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            OPERACIÓN RENTA
+                        </a>
+                        <a href="/areas/finanzas/norma-ifrs-niif" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            NORMA IFRS/NIIF
+                        </a>
+                        <a href="/areas/finanzas/administracion-bodegas-inventario" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            ADMINISTRACIÓN Y CONTROL DE BODEGAS E INVENTARIO
+                        </a>
+                        
+                        <a href="/areas/finanzas/gestion-de-procesos" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            GESTIÓN DE PROCESOS
+                        </a>
+                        <a href="/areas/finanzas/control-de-gestion" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            CONTROL DE GESTIÓN
+                        </a>
+                        <a href="/areas/finanzas/accidentes-laborales-responsabilidad" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            ACCIDENTES LABORALES Y RESPONSABILIDAD CIVIL Y PENAL
+                        </a>
+                        <a href="/areas/finanzas/calculo-de-remuneraciones" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            CALCULO DE REMUNERACIONES
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+
+    <!-- Educacion - con submenu -->
+    <div class="group/educacion">
+        <a href="/areas/educacion" class="flex items-center justify-between px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+        <span class= "uppercase" "flex-1">educación</span>
+        <svg class="ml-2 h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+        </a>
+                  <!-- Submenu de Educacion -->
+                <div class="uppercase absolute left-full top-0 ml-1 w-96 bg-white dark:bg-gray-800 rounded-md shadow-lg border border-gray-200 dark:border-gray-700 opacity-0 invisible transition-all duration-200 z-50
+                            group-hover/educacion:opacity-100 group-hover/educacion:visible">
+                        <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 sticky top-0 z-10">
+                        <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Especialidades</h3>
+                        </div>
+                            <div class="py-1 max-h-[500px] overflow-y-auto">
+                        <a href="/areas/educacion/inspector-educacional" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            INSPECTOR EDUCACIONAL
+                        </a>
+                        <a href="/areas/educacion/matematica-en-el-aula" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            MATEMÁTICA EN EL AULA
+                        </a>
+                        <a href="/areas/educacion/neurociencia-desarrollo-aprendizaje" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            NEUROCIENCIA PARA EL DESARROLLO DEL APRENDIZAJE
+                        </a>
+                        <a href="/areas/educacion/mediacion-familiar" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            MEDIACIÓN FAMILIAR
+                        </a>
+                        <a href="/areas/educacion/elaboracion-instrumentos-evaluacion" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            ELABORACIÓN DE INSTRUMENTOS DE EVALUACIÓN
+                        </a>
+                        <a href="/areas/educacion/chino-mandarin-ingles" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            EDUCACIÓN EN CHINO MANDARÍN E INGLÉS
+                        </a>
+                        <a href="/areas/educacion/espanol-extranjeros-basico" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            ESPAÑOL PARA EXTRANJEROS NIVEL BÁSICO
+                        </a>
+                        <a href="/areas/educacion/estimulacion-temprana" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            ESTIMULACIÓN TEMPRANA
+                        </a>
+                        <a href="/areas/educacion/tea-trastorno-espectro-autista" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            TRASTORNO DEL ESPECTRO AUTISTA
+                        </a>
+                        <a href="/areas/educacion/resolucion-conflictos-mediacion-escolar" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                            RESOLUCIÓN DE CONFLICTOS Y MEDIACIÓN ESCOLAR
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        <!-- Salud - con submenu -->
+    <div class="group/salud">
+        <a href="/areas/salud" class="flex items-center justify-between px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+        <span class= "uppercase" "flex-1">salud</span>
+        <svg class="ml-2 h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+        </a>
+            <!-- Submenu de salud -->
+            <div class="uppercase absolute left-full top-0 ml-1 w-96 bg-white dark:bg-gray-800 rounded-md shadow-lg border border-gray-200 dark:border-gray-700 opacity-0 invisible transition-all duration-200 z-50
+                        group-hover/salud:opacity-100 group-hover/salud:visible">
+            <!-- Título del submenu -->
+                <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 sticky top-0 z-10">
+                    <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Especialidades</h3>
+                </div>
+                <div class="py-1 max-h-[500px] overflow-y-auto">
+                    <a href="/areas/salud/plasma-rico-en-plaquetas" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        Plasma Rico En Plaquetas
+                    </a>
+                    <a href="/areas/salud/primeros-auxilios-y-rcp" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        Primeros Auxilios Y RCP
+                    </a>
+                    <a href="/areas/salud/asistente-en-enfermeria" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        Asistente En Enfermería
+                    </a>
+                    <a href="/areas/salud/soporte-vital-basico" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        Soporte Vital Básico
+                    </a>
+                    <a href="/areas/salud/cuidado-de-enfermos" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        Cuidado De Enfermos
+                    </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ofimatica - con submenu -->
+    <div class="group/ofimatica">
+        <a href="/areas/ofimatica" class="flex items-center justify-between px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+        <span class="uppercase flex-1">ofimatica</span>
+        <svg class="ml-2 h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+        </a>
+            <!-- Submenu de Ofimatica -->
+            <div class="uppercase absolute left-full top-0 ml-1 w-96 bg-white dark:bg-gray-800 rounded-md shadow-lg border border-gray-200 dark:border-gray-700 opacity-0 invisible transition-all duration-200 z-50
+                        group-hover/ofimatica:opacity-100 group-hover/ofimatica:visible">
+            <!-- Título del submenu -->
+                <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 sticky top-0 z-10">
+                    <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Especialidades</h3>
+                </div>
+                <div class="py-1 max-h-[500px] overflow-y-auto">
+                    <a href="/areas/ofimatica/excel-basico-intermedio-avanzado" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        Excel Básico, Intermedio Y Avanzado
+                    </a>
+                    <a href="/areas/ofimatica/linux" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        Linux
+                    </a>
+                    <a href="/areas/ofimatica/presto-software" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        Presto Software
+                    </a>
+                    <a href="/areas/ofimatica/project" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        Project
+                    </a>
+                    <a href="/areas/ofimatica/sharepoint" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        SharePoint
+                    </a>
+                     <a href="/areas/ofimatica/power-bi" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        Power Bi
+                    </a>
+                     <a href="/areas/ofimatica/prezi" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        Prezi
+                    </a>
+                    <a href="/areas/ofimatica/ethical-hacking" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        Ethical Hacking
+                    </a>
+                    <a href="/areas/ofimatica/ccna-200-301" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        CCNA 200-301
+                    </a>
+                    <a href="/areas/ofimatica/scrum" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        Scrum
+                    </a>
+                    <a href="/areas/ofimatica/autocad" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        AutoCAD
+                    </a>
+                    </div>
+                </div>
+            </div>
+
+           
+            <!-- Prevencion de Riesgos - con submenu -->
+    <div class="group/prevencion">
+        <a href="/areas/prevencion" class="flex items-center justify-between px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+        <span class="uppercase flex-1">Prevención de riesgos</span>
+        <svg class="ml-2 h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+        </a>
+            <!-- Submenu de Prevencion de riesgos -->
+            <div class="uppercase absolute left-full top-0 ml-px w-96 bg-white dark:bg-gray-800 rounded-md shadow-lg border border-gray-200 dark:border-gray-700 opacity-0 invisible transition-all duration-200 z-50
+                        group-hover/prevencion:opacity-100 group-hover/prevencion:visible">
+            <!-- Título del submenu -->
+                <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 sticky top-0 z-10">
+                    <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Especialidades</h3>
+                </div>
+                <div class="py-1 max-h-[500px] overflow-y-auto">
+                    <a href="/areas/prevencion/trabajo-en-altura" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        TRABAJO EN ALTURA
+                    </a>
+                    <a href="/areas/prevencion/tecnica-de-estiba-y-desestiba" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        TÉCNICA DE ESTIBA Y DESESTIBA
+                    </a>
+                    <a href="/areas/prevencion/manejo-y-manipulacion-de-sustancias-peligrosas" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        MANEJO Y MANIPULACIÓN DE SUSTANCIAS PELIGROSAS
+                    </a>
+                    <a href="/areas/prevencion/trabajo-seguro-en-espacios-confinados" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        TRABAJO SEGURO EN ESPACIOS CONFINADOS
+                    </a>
+                    <a href="/areas/prevencion/planificacion-control-ejecucion-obras" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        PLANIFICACIÓN, CONTROL Y EJECUCIÓN DE OBRAS
+                    </a>
+                     <a href="/areas/prevencion/soldadura-al-arco" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        SOLDADURA AL ARCO
+                    </a>
+                     <a href="/areas/prevencion/rigger" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        RIGGER
+                    </a>
+                    <a href="/areas/prevencion/responsabilidad-civil-penal" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        RESPONSABILIDAD CIVIL Y PENAL EN LA MINERÍA
+                    </a>
+                    <a href="/areas/prevencion/puente-grua" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        PUENTE GRÚA
+                    </a>
+                    <a href="/areas/prevencion/manejo-defensivo-4x4" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        MANEJO DEFENSIVO 4X4
+                    </a>
+                    <a href="/areas/prevencion/grua-horquilla" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        GRÚA HORQUILLA
+                    </a>
+                    <a href="/areas/prevencion/intensivo-prevencion-riesgos" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        INTENSIVO EN PREVENCIÓN DE RIESGOS
+                    </a>
+                    <a href="/areas/prevencion/manipulacion-explosivos" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        MANIPULACIÓN DE EXPLOSIVOS
+                    </a>
+                    </div>
+                </div>
+            </div>
+
+        <!-- Electricidad - con submenu -->
+    <div class="group/electricidad">
+        <a href="/areas/electricidad" class="flex items-center justify-between px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+        <span class="uppercase flex-1">electricidad</span>
+        <svg class="ml-2 h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+        </a>
+                    <!-- Electricidad Submenu -->
+            <div class="uppercase absolute left-full top-0 ml-px w-96 bg-white dark:bg-gray-800 rounded-md shadow-lg border border-gray-200 dark:border-gray-700 opacity-0 invisible transition-all duration-200 z-50
+                        group-hover/electricidad:opacity-100 group-hover/electricidad:visible">
+            <!-- Título del submenu -->
+                <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 sticky top-0 z-10">
+                    <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Especialidades</h3>
+                </div>
+                <div class="py-1 max-h-[500px] overflow-y-auto">
+                    <a href="/areas/electricidad/aire-acondicionado" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        AIRE ACONDICIONADO
+                    </a>
+                    <a href="/areas/electricidad/control-y-comando-electrico" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        CONTROL Y COMANDO ELÉCTRICO
+                    </a>
+                    <a href="/areas/electricidad/electricidad-y-automatizacion-industrial" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        ELECTRICIDAD Y AUTOMATIZACIÓN INDUSTRIAL
+                    </a>
+                    <a href="/areas/electricidad/electricidad-y-electronica-industrial" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        ELECTRICIDAD Y ELECTRÓNICA INDUSTRIAL
+                    </a>
+                    <a href="/areas/electricidad/aseo-industrial-tecnica-y-manipulacion-de-liquidos-limpiadores" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        ASEO INDUSTRIAL, TÉCNICA Y MANIPULACIÓN DE LÍQUIDOS LIMPIADORES
+                    </a>
+                     <a href="/areas/electricidad/cubicacion-de-presupuestos-de-obras" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        CUBICACIÓN DE PRESUPUESTOS DE OBRAS
+                    </a>
+                     <a href="/areas/electricidad/electricidad-y-electronica-aplicada-en-equipos-electricos" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        ELECTRICIDAD Y ELECTRÓNICA APLICADA EN EQUIPOS ELÉCTRICOS
+                    </a>
+                    <a href="/areas/electricidad/electromecanica-industrial" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        ELECTROMECÁNICA INDUSTRIAL
+                    </a>
+                    <a href="/areas/electricidad/fundamentos-teoricos-de-la-climatizacion" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        FUNDAMENTOS TEÓRICOS DE LA CLIMATIZACIÓN
+                    </a>
+                    <a href="/areas/electricidad/operacion-y-mantencion-de-bombas" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        OPERACIÓN Y MANTENCIÓN DE BOMBAS
+                    </a>
+                    </div>
+                </div>
+            </div>
+
+    <!-- Calidad - con submenu -->
+<div class="group/calidad-alimentacion">
+  <a
+    href="/areas/calidad-alimentacion"
+    class="flex items-center justify-between px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400"
+  >
+    <span class="uppercase flex-1">Calidad y alimentación</span>
+    <svg
+      class="ml-2 h-4 w-4 flex-shrink-0"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+      data-submenu-toggle="calidad-alimentacion"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+    </svg>
+  </a>
+
+  <!-- Calidad submenu -->
+  <div
+    class="uppercase absolute left-full top-0 ml-px w-96 bg-white dark:bg-gray-800 rounded-md shadow-lg border border-gray-200 dark:border-gray-700 opacity-0 invisible transition-all duration-200 z-50
+           group-hover/calidad-alimentacion:opacity-100 group-hover/calidad-alimentacion:visible"
+    data-submenu="calidad-alimentacion"
+  >
+    <!-- Título del submenu -->
+    <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 sticky top-0 z-10">
+      <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Especialidades</h3>
+    </div>
+    <div class="py-1 max-h-[500px] overflow-y-auto">
+      <a href="/areas/calidad/haccp" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+        HACCP
+      </a>
+      <a href="/areas/calidad/brcgs" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+        BRCGS
+      </a>
+      <a href="/areas/calidad/manipulacion-alimentos-general" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+        Manipulación De Alimentos General
+      </a>
+      <a href="/areas/calidad/manipulacion-alimentos-higiene" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+        Manipulación De Alimentos E Higiene Alimentaria
+      </a>
+      <a href="/areas/calidad/calidad-seguridad-elaboracion-alimentos" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+        Calidad Y Seguridad En La Elaboración De Alimentos
+      </a>
+      <a href="/areas/calidad/prerrequisitos-aseguramiento-calidad" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+        Prerrequisitos Y Aseguramiento De La Calidad
+      </a>
+    </div>
+  </div>
+</div>
+
+
+   <!-- Asesoria e imagen - con submenu -->
+<div class="group/asesoria-empresa">
+  <a
+    href="/areas/asesoria-empresa"
+    class="flex items-center justify-between px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400"
+  >
+    <span class="uppercase flex-1">asesoria e imagen</span>
+    <svg
+      class="ml-2 h-4 w-4 flex-shrink-0"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+      data-submenu-toggle="asesoria-empresa"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+    </svg>
+  </a>
+
+  
+
+  <!-- Asesoria e imagen Submenu -->
+  <div
+    class="uppercase absolute left-full top-0 -ml-px w-96 bg-white dark:bg-gray-800 rounded-md shadow-lg border border-gray-200 dark:border-gray-700 opacity-0 invisible transition-all duration-200 z-50
+           group-hover/asesoria-empresa:opacity-100 group-hover/asesoria-empresa:visible"
+    data-submenu="asesoria-empresa"
+  >
+    <!-- Título del submenu -->
+    <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 sticky top-0 z-10">
+      <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Especialidades</h3>
+    </div>
+    <div class="py-1 max-h-[500px] overflow-y-auto">
+      <a href="/areas/asesoria-empresa/curso-colorimetria" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+        Curso Colorimetría
+      </a>
+      <a href="/areas/asesoria-empresa/asesoria-uniformes-empresas" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+        Curso Asesoría en uniformes de empresa
+      </a>
+      <a href="/areas/asesoria-empresa/imagen-personal-empresas" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+        Curso Imagen personal para empresas
+      </a>
+    </div>
+  </div>
+</div>
+
+          <!-- Geswtion forestal - con submenu -->
+    <div class="group/gestion-forestal">
+        <a href="/areas/gestion-forestal" class="flex items-center justify-between px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+        <span class="uppercase flex-1">Gestion Forestal</span>
+        <svg class="ml-2 h-4 w-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+        </a>
+            <!-- Gestion forestal e imagen Submenu -->
+            <div class="uppercase absolute left-full top-0 ml-1 w-96 bg-white dark:bg-gray-800 rounded-md shadow-lg border border-gray-200 dark:border-gray-700 opacity-0 invisible transition-all duration-200 z-50
+                        group-hover/gestion-forestal:opacity-100 group-hover/gestion-forestal:visible">
+            <!-- Título del submenu -->
+                <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 sticky top-0 z-10">
+                    <h3 class="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Especialidades</h3>
+                </div>
+
+                <div class="py-1 max-h-[500px] overflow-y-auto">
+                    <a href="/areas/gestion-forestal/silvicultura" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        SILVICULTURA
+                    </a>
+                    <a href="/areas/gestion-forestal/manejo-forestal-sostenible" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        MANEJO FORESTAL SOSTENIBLE
+                    </a>
+                    <a href="/areas/gestion-forestal/tecnicas-de-tala-y-aprovechamiento" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        TÉCNICAS DE TALA Y APROVECHAMIENTO
+                    </a>
+                     <a href="/areas/gestion-forestal/gestion-de-bosques" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        GESTIÓN DE BOSQUES
+                    </a>
+                     <a href="/areas/gestion-forestal/tecnicas-de-procesamiento-de-la-madera" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        TÉCNICAS DE PROCESAMIENTO DE LA MADERA
+                    </a>
+                     <a href="/areas/gestion-forestal/gestion-de-calidad-en-la-fabricacion-de-madera" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        GESTIÓN DE CALIDAD EN LA FABRICACIÓN DE MADERA
+                    </a>
+                     <a href="/areas/gestion-forestal/control-de-inventario-forestal" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        CONTROL DE INVENTARIO
+                    </a>
+                     <a href="/areas/gestion-forestal/desarrollo-de-habilidades-artesanales-en-madera" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        DESARROLLO DE HABILIDADES ARTESANALES EN MADERA
+                    </a>
+                     <a href="/areas/gestion-forestal/diseno-sostenible" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        DISEÑO SOSTENIBLE
+                    </a>
+                     <a href="/areas/gestion-forestal/tecnicas-de-transporte-y-logistica-forestal" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        TÉCNICAS DE TRANSPORTE Y LOGÍSTICA FORESTAL
+                    </a>
+                     <a href="/areas/gestion-forestal/tecnicas-de-reforestacion-y-restauracion-ecologica" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        TÉCNICAS DE REFORESTACIÓN Y RESTAURACIÓN ECOLÓGICA
+                    </a>
+                     <a href="/areas/gestion-forestal/gestion-de-proyectos-forestales" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        GESTIÓN DE PROYECTOS FORESTALES
+                    </a>
+                     <a href="/areas/gestion-forestal/tecnicas-de-muestreo-y-analisis-forestal" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        TÉCNICAS DE MUESTREO Y ANÁLISIS FORESTAL
+                    </a>
+                     <a href="/areas/gestion-forestal/manejo-de-herramientas-y-maquinaria-forestal" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        MANEJO DE HERRAMIENTAS Y MAQUINARIA FORESTAL
+                    </a>
+                     <a href="/areas/gestion-forestal/seguridad-en-el-trabajo-forestal" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        SEGURIDAD EN EL TRABAJO FORESTAL
+                    </a>
+                     <a href="/areas/gestion-forestal/prevencion-de-incendios-forestales" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        PREVENCIÓN DE INCENDIOS FORESTALES
+                    </a>
+                     <a href="/areas/gestion-forestal/conocimiento-de-flora-y-fauna" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">
+                        CONOCIMIENTO DE FLORA Y FAUNA
+                    </a>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+    <!-- Sobre Nosotros -->
+    <div class="relative group">
+        <a href="/nosotros" class={getLinkClass('/nosotros')}>
+            Sobre Nosotros
+        </a>
+    </div>
+
+    <!-- Noticias - enlace directo -->
+<div class="relative group">
+    <a href="/noticias" class={getLinkClass('/noticias')}>
+        Noticias
+    </a>
+</div>
+
+    <!-- Sence - con dropdown -->
+    <div class="relative group" data-dropdown>
+        <button class={getLinkClass('/sence', true)}>
+            Sence
+            <svg class="ml-1.5 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+        </button>
+        <div class="absolute left-0 mt-2 w-56 bg-white dark:bg-gray-800 rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 border border-gray-200 dark:border-gray-700">
+            <div class="py-1">
+                <a href="https://www.instagram.com/sencechile/" class="block px-5 py-3 text-base text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">Noticias Sence</a>
+                <a href="https://sence.gob.cl/personas/cursos" class="block px-5 py-3 text-base text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-700 hover:text-blue-600 dark:hover:text-blue-400">Cursos Disponibles</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contacto -->
+    <div class="relative group">
+        <a href="/contacto" class={getLinkClass('/contacto')}>
+            Contacto
+        </a>
+    </div>
+    
+    <!-- Trabaja con nosotros -->
+    <div class="relative group">
+        <a href="/TrabajaConNosotros" class={`${getLinkClass('/TrabajaConNosotros')} whitespace-nowrap`}>
+            Trabaja con Nosotros
+        </a>
+    </div>
+
+    <!-- Aula Virtual -->
+    <div class="relative group">
+        <a href="https://aula.consultcyc.cl/login/index.php" class={`${getLinkClass('/aula-virtual')} whitespace-nowrap`}>
+            Aula Virtual
+        </a>
+    </div>
+</nav>
+
+        <!-- Menú móvil (hamburguesa)  -->
+            <button class="xl:hidden p-2 rounded-md text-white hover:bg-white/20 transition-colors" id="mobile-menu-button" aria-label="Menú">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" id="menu-icon">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+                <svg class="h-6 w-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" id="close-icon">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menú móvil desplegable  -->
+        <div class="hidden xl:hidden" id="mobile-menu">
+            <div class="flex flex-col space-y-1 pb-4 max-h-[calc(100vh-4rem)] overflow-y-auto">
+                <a href="/" class="px-4 py-3 text-white hover:text-yellow-300 rounded-md hover:bg-white/10 transition-colors">
+                    Inicio
+                </a>
+                
+                <!-- Cursos mobile -->
+                <div class="space-y-1">
+                    <button class="w-full text-left px-4 py-3 text-base text-white hover:text-yellow-300 rounded-md hover:bg-white/10 transition-colors flex items-center justify-between" data-mobile-dropdown="cursos">
+                        <a href="/cursos">Cursos</a>
+                        <svg class="h-5 w-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="hidden pl-4 space-y-1" id="mobile-dropdown-cursos">
+                        <a href="/areas/mineria" class="block px-5 py-3 text-sm text-white hover:text-yellow-300 hover:bg-white/10">Minería, Maquinaria y Construcción</a>
+                        <a href="/areas/negocios" class="block px-5 py-3 text-sm text-white hover:text-yellow-300 hover:bg-white/10">Negocios</a>
+                        <a href="/areas/finanzas" class="block px-5 py-3 text-sm text-white hover:text-yellow-300 hover:bg-white/10">Finanzas</a>
+                        <a href="/areas/educacion" class="block px-5 py-3 text-sm text-white hover:text-yellow-300 hover:bg-white/10">Educación</a>
+                        <a href="/areas/salud" class="block px-5 py-3 text-sm text-white hover:text-yellow-300 hover:bg-white/10">Salud</a>
+                        <a href="/areas/ofimatica" class="block px-5 py-3 text-sm text-white hover:text-yellow-300 hover:bg-white/10">Ofimática</a>
+                        <a href="/areas/prevencion" class="block px-5 py-3 text-sm text-white hover:text-yellow-300 hover:bg-white/10">Prevención de Riesgos</a>
+                        <a href="/areas/electricidad" class="block px-5 py-3 text-sm text-white hover:text-yellow-300 hover:bg-white/10">Electricidad</a>
+                        <a href="/areas/calidad-alimentacion" class="block px-5 py-3 text-sm text-white hover:text-yellow-300 hover:bg-white/10">Calidad y Alimentación</a>
+                        <a href="/areas/asesoria-empresa" class="block px-5 py-3 text-sm text-white hover:text-yellow-300 hover:bg-white/10">Asesoría e Imagen</a>
+                        <a href="/areas/gestion-forestal" class="block px-5 py-3 text-sm text-white hover:text-yellow-300 hover:bg-white/10">Gestión Forestal</a>
+                    </div>
+                </div>
+
+                <a href="/nosotros" class="px-4 py-3 text-base font-medium text-white hover:text-yellow-300 rounded-md hover:bg-white/10 transition-colors">
+                    Sobre Nosotros
+                </a>
+                <!-- Noticias mobile -->
+                <a href="/noticias" class="px-4 py-3 text-base font-medium text-white hover:text-yellow-300 rounded-md hover:bg-white/10 transition-colors">
+                    Noticias
+                </a>
+
+                <!-- Sence mobile con dropdown -->
+                <div class="space-y-1">
+            <button class="w-full text-left px-4 py-3 text-base font-medium text-white hover:text-yellow-300 rounded-md hover:bg-white/10 flex items-center justify-between transition-colors" data-mobile-dropdown="sence">
+                Sence
+                <svg class="h-5 w-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </button>
+            <div class="hidden pl-4 space-y-1" id="mobile-dropdown-sence">
+                <a href="https://www.instagram.com/sencechile/" class="block px-5 py-3 text-white hover:text-yellow-300 rounded-md hover:bg-white/10 transition-colors">Noticias Sence</a>
+                <a href="https://sence.gob.cl/personas/cursos" class="block px-5 py-3 text-white hover:text-yellow-300 rounded-md hover:bg-white/10 transition-colors">Cursos Disponibles</a>
+            </div>
+            </div>
+
+
+                <a href="/contacto" class="px-4 py-3 text-base font-medium text-white hover:text-yellow-300 rounded-md hover:bg-white/10 transition-colors">
+                    Contacto
+                </a>
+
+                <a href="/TrabajaConNosotros" class="px-4 py-3 text-base font-medium text-white hover:text-yellow-300 rounded-md hover:bg-white/10 transition-colors">
+                    Trabaja con Nosotros
+                </a>
+                
+                <!-- Aula Virtual mobile -->
+                <a href="https://aula.consultcyc.cl/login/index.php" class="px-4 py-3 text-base font-medium text-white hover:text-yellow-300 rounded-md hover:bg-white/10 transition-colors">
+                    Aula Virtual
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Espaciador para compensar el header fijo -->
+<div class="h-16 lg:h-20"></div>
+<style is:global>
+
+  /* Submenu abierto */
+  [data-submenu].submenu-open {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* Flecha activa (click) */
+  svg[data-submenu-toggle].submenu-toggle-active {
+    stroke: #1d4ed8 !important; /* tu azul del hover */
+  }
+</style>
+
+<script is:inline>
+  // Manejo del menú móvil
+  const mobileMenuButton = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('menu-icon');
+  const closeIcon = document.getElementById('close-icon');
+
+  if (mobileMenuButton && mobileMenu) {
+    mobileMenuButton.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      menuIcon?.classList.toggle('hidden');
+      closeIcon?.classList.toggle('hidden');
+    });
+  }
+
+  // Dropdowns móviles
+  document.querySelectorAll('[data-mobile-dropdown]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const dropdownId = button.getAttribute('data-mobile-dropdown');
+      const dropdown = document.getElementById(`mobile-dropdown-${dropdownId}`);
+      const arrow = button.querySelector('svg');
+
+      if (dropdown) {
+        dropdown.classList.toggle('hidden');
+        arrow?.classList.toggle('rotate-180');
+      }
+    });
+  });
+
+  // Cerrar menú móvil al hacer click fuera
+  document.addEventListener('click', (e) => {
+    if (!(e.target instanceof Node)) return;
+    if (
+      mobileMenuButton &&
+      mobileMenu &&
+      !mobileMenuButton.contains(e.target) &&
+      !mobileMenu.contains(e.target)
+    ) {
+      mobileMenu.classList.add('hidden');
+      menuIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+    }
+  });
+
+  // Cerrar al pasar a desktop
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1024) {
+      // lg breakpoint
+      mobileMenu?.classList.add('hidden');
+      menuIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+    }
+  });
+
+  // Sombra al hacer scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+    if (currentScroll > 10) {
+      navbar?.classList.add('shadow-lg');
+    } else {
+      navbar?.classList.remove('shadow-lg');
+    }
+  });
+const submenuToggles = document.querySelectorAll('[data-submenu-toggle]');
+
+  submenuToggles.forEach((toggle) => {
+    toggle.addEventListener('click', (event) => {
+      // Evita que el click en la flecha navegue al href del <a>
+      event.preventDefault();
+      event.stopPropagation();
+
+      const id = toggle.getAttribute('data-submenu-toggle');
+      if (!id) return;
+
+      const submenu = document.querySelector(`[data-submenu="${id}"]`);
+      if (!submenu) return;
+
+      const isOpen = submenu.classList.toggle('submenu-open');
+
+        // Pintar la flecha cuando está abierto
+        toggle.classList.toggle('submenu-toggle-active', isOpen);
+
+
+      // Cerrar otros submenús "fijados"
+      document.querySelectorAll('[data-submenu]').forEach((panel) => {
+        if (panel !== submenu) {
+          panel.classList.remove('submenu-open');
+        }
+      });
+    });
+  });
+
+  // Cerrar submenús fijados si hago click fuera
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+
+    const clickedToggle = target.closest('[data-submenu-toggle]');
+    const clickedSubmenu = target.closest('[data-submenu]');
+
+    if (!clickedToggle && !clickedSubmenu) {
+      document.querySelectorAll('[data-submenu]').forEach((panel) => {
+        panel.classList.remove('submenu-open');
+      });
+    }
+  });
+</script>

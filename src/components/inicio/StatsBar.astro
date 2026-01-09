@@ -1,0 +1,81 @@
+---
+const stats = [
+  { number: "10+", label: "Años impulsando el desarrollo del talento en Chile" },
+  { number: "5.000+", label: "Alumnos certificados" },
+  { number: "3.500+", label: "Personas formadas con certificación" },
+  { number: "95%", label: "Mejora en desempeño reportada por empresas" },
+  { number: "30+", label: "Áreas temáticas con expertos senior" },
+  { number: "100%", label: "Programas presenciales, online y a medida" },
+];
+---
+<section class="border-t border-gray-100 border-b bg-gray-200">
+  <div 
+    class="max-w-6xl mx-auto px-6 md:px-12 py-8 
+           grid grid-cols-2 md:grid-cols-3 gap-8 text-center"
+    id="stats-bar"
+  >
+    {stats.map((s) => (
+      <div class="min-w-[120px]">
+        <p 
+          class="stat-number text-5xl font-[Montserrat] font-extrabold text-clearBlue"
+          data-value={s.number}
+        >
+          0
+        </p>
+        <p class="text-textMuted text-medium mt-1">{s.label}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script is:inline>
+  const statsSection = document.getElementById('stats-bar');
+  const numbers = document.querySelectorAll('.stat-number');
+
+  const getSuffix = (value) => (value.trim().match(/[+%]$/)?.[0] ?? '');
+
+  const getNumeric = (value) => {
+    // Saca todo lo que no sea dígito (puntos, comas, +, %)
+    const digits = value.replace(/[^\d]/g, '');
+    return Number(digits || 0);
+  };
+
+  const formatCL = (n) => new Intl.NumberFormat('es-CL').format(n);
+
+  const animateNumber = (el) => {
+    const raw = el.dataset.value || '0';
+    const suffix = getSuffix(raw);
+    const target = getNumeric(raw);
+
+    let current = 0;
+    const durationMs = 900; // ajustable
+    const stepMs = 16;
+    const steps = Math.ceil(durationMs / stepMs);
+    const increment = target / steps;
+
+    const timer = setInterval(() => {
+      current += increment;
+
+      if (current >= target) {
+        el.textContent = `${formatCL(target)}${suffix}`;
+        clearInterval(timer);
+        return;
+      }
+
+      el.textContent = `${formatCL(Math.floor(current))}${suffix}`;
+    }, stepMs);
+  };
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      if (entries.some(e => e.isIntersecting)) {
+        numbers.forEach(animateNumber);
+        obs.disconnect(); // solo una vez
+      }
+    },
+    { threshold: 0.4 }
+  );
+
+  if (statsSection) observer.observe(statsSection);
+</script>
+
